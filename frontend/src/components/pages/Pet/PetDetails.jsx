@@ -24,9 +24,10 @@ function PetDetails() {
     async function schedule() {
         let msgType = 'success'
 
-        const data = await api.patch(`pets/schedule/${pet._id}`,{}, {
-            Authorization: `Bearer ${JSON.parse(token)}`
-        }).then((response) => {
+        const data = await api.patch(`pets/schedule/${pet._id}`,{},{
+             headers: {
+                Authorization: `Bearer ${JSON.parse(token)}`
+            }}).then((response) => {
             return response.data
         }).catch((err) => {
             msgType = 'error'
